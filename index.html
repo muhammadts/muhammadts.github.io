@@ -88,12 +88,7 @@
 
   /* ---------- Hero ---------- */
   .hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      radial-gradient(640px 340px at 88% -10%,rgba(53,201,174,.20),transparent 65%),
-      radial-gradient(520px 300px at -8% 110%,rgba(64,120,200,.22),transparent 65%);
-  }
+  .hero::before{content:none}
   .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;padding:56px 0 50px;align-items:center}
   .pill{
     display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;
@@ -375,12 +370,12 @@
     --shadow:0 18px 44px rgba(0,0,0,.35);
   }
   .theme-btn{
-    margin-left:10px;min-height:44px;padding:10px 16px;border-radius:11px;
-    border:1px solid var(--line);background:var(--surface);color:var(--ink);
-    font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;flex:none;
+    margin-left:8px;width:44px;height:44px;padding:0;border-radius:50%;
+    border:1px solid var(--line);background:transparent;color:var(--ink-2);
+    cursor:pointer;flex:none;display:grid;place-items:center;
   }
   .theme-btn:hover{background:var(--surface-2)}
-  @media (max-width:640px){.theme-btn{margin-left:auto;padding:8px 12px;font-size:13.5px}.menu-btn{margin-left:8px}}
+  @media (max-width:640px){.theme-btn{margin-left:auto}.menu-btn{margin-left:8px}}
 </style>
 </head>
 <body>
@@ -394,7 +389,6 @@
         <span class="brand-sub">Technical Lead | Full-Stack Developer</span>
       </span>
     </a>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode">Light mode</button>
     <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     <nav class="nav-links" id="navLinks" aria-label="Portfolio sections">
       <a href="#about">About</a>
@@ -404,6 +398,7 @@
       <a href="#github">GitHub</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Dark mode"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button>
   </div>
 </header>
 
@@ -413,13 +408,12 @@
   <div class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span>Technical Lead | Kuala Lumpur, Malaysia</span>
         <h1>Muhammad Tariq Siddiqui</h1>
         <p class="hero-role">Senior Software Engineer | Lead Developer | Full-Stack Developer</p>
         <p class="hero-summary">Technical Lead and Full Stack Developer with 17+ years of experience building enterprise applications, APIs, and payment platforms. I specialize in ASP.NET, .NET Core, and Python backends, with delivery across Next.js, React, and React Native - plus Azure, secure API design, CI/CD, team leadership, and practical AI-assisted and agentic engineering workflows.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#projects">View featured projects</a>
-          <a class="btn btn-ghost" href="mailto:muhammadts@hotmail.com?subject=Opportunity%20for%20Muhammad%20Tariq%20Siddiqui">Email me</a>
+          <a class="btn btn-primary" href="#projects">Featured projects</a>
+          <a class="btn btn-ghost" href="mailto:muhammadts@hotmail.com?subject=Opportunity%20for%20Muhammad%20Tariq%20Siddiqui">Email</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammadts/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/muhammadts/" target="_blank" rel="noopener">GitHub</a>
         </div>
@@ -428,7 +422,7 @@
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>muhammadts@hotmail.com</span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+601128466047" style="color:inherit;text-decoration:none">+60 11 2846 6047 (Malaysia)</a></span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+923212052741" style="color:inherit;text-decoration:none">+92 321 205 2741 (Pakistan)</a></span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><a href="https://learn.microsoft.com/en-us/users/muhammadtariq-4922/credentials/b1093505554da848" target="_blank" rel="noopener" style="color:inherit">Microsoft Certified: Azure AI Apps &amp; Agents Developer (AI-103) - Verify credential ↗</a></span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><a href="https://learn.microsoft.com/en-us/users/muhammadtariq-4922/credentials/b1093505554da848" target="_blank" rel="noopener" style="color:inherit">Microsoft Certified: Azure AI Apps &amp; Agents Developer (AI-103) - Verify credential</a></span>
         </div>
       </div>
 
@@ -442,7 +436,7 @@
           <div class="pc-stat"><b>.NET + React</b><span>ASP.NET Core, Next.js, React Native</span></div>
           <div class="pc-stat"><b>Azure</b><span>Cloud, CI/CD &amp; AI engineering</span></div>
         </div>
-        <p class="pc-stack"><span class="mono">core stack</span><br />C# | ASP.NET Core | SQL Server | TypeScript | React / Next.js | Azure | Docker</p>
+        <p class="pc-stack"><span class="mono">Core stack</span><br />C# | ASP.NET Core | SQL Server | TypeScript | React / Next.js | Azure | Docker</p>
       </aside>
     </div>
   </div>
@@ -452,7 +446,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="rule" aria-hidden="true"></div>
-        <h2 id="domains-h">Where I&rsquo;ve delivered</h2>
+        <h2 id="domains-h">Areas of expertise</h2>
         <p>Three regulated, high-trust domains where correctness, security, and reliability are not optional.</p>
       </div>
       <div class="domains">
@@ -734,7 +728,7 @@
             <div>
               <b>Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)</b>
               <span>Microsoft | Issued November 7, 2026</span>
-              <span class="cert-verify"><a class="btn btn-solid" href="https://learn.microsoft.com/en-us/users/muhammadtariq-4922/credentials/b1093505554da848" target="_blank" rel="noopener">Verify credential ↗</a></span>
+              <span class="cert-verify"><a class="btn btn-solid" href="https://learn.microsoft.com/en-us/users/muhammadtariq-4922/credentials/b1093505554da848" target="_blank" rel="noopener">Verify credential</a></span>
             </div>
           </div>
         </article>
@@ -782,13 +776,13 @@
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="contact reveal">
-        <h2 id="contact-h">Let&rsquo;s talk about your next platform.</h2>
+        <h2 id="contact-h">Contact</h2>
         <p>I&rsquo;m interested in Senior Software Engineer, Lead Developer, and Full-Stack Developer roles - especially where insurance, payments, or workforce platforms need secure APIs, cloud delivery, and experienced technical leadership. Based in Kuala Lumpur, Malaysia.</p>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="tel:+601128466047">Call me (Malaysia) | +60 11 2846 6047</a>
-          <a class="btn btn-ghost" href="tel:+923212052741">Call me (Pakistan) | +92 321 205 2741</a>
-          <a class="btn btn-ghost" href="https://learn.microsoft.com/en-us/users/muhammadtariq-4922/credentials/b1093505554da848" target="_blank" rel="noopener">Microsoft Certificate (AI-103) ↗</a>
-          <a class="btn btn-ghost" href="mailto:muhammadts@hotmail.com?subject=Opportunity%20for%20Muhammad%20Tariq%20Siddiqui">Email me</a>
+          <a class="btn btn-primary" href="tel:+601128466047">Call (Malaysia) | +60 11 2846 6047</a>
+          <a class="btn btn-ghost" href="tel:+923212052741">Call (Pakistan) | +92 321 205 2741</a>
+          <a class="btn btn-ghost" href="https://learn.microsoft.com/en-us/users/muhammadtariq-4922/credentials/b1093505554da848" target="_blank" rel="noopener">Microsoft Certificate (AI-103)</a>
+          <a class="btn btn-ghost" href="mailto:muhammadts@hotmail.com?subject=Opportunity%20for%20Muhammad%20Tariq%20Siddiqui">Email</a>
           <a class="btn btn-ghost" href="mailto:muhammadts@hotmail.com?subject=CV%20request%20 - %20Muhammad%20Tariq%20Siddiqui&amp;body=Hi%20Muhammad%2C%0A%0APlease%20share%20your%20CV.%0A%0AThanks">Request CV</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammadts/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/muhammadts/" target="_blank" rel="noopener">GitHub</a>
@@ -918,7 +912,7 @@
 <script>
 (function(){
   var btn=document.getElementById("themeBtn");
-  function label(){btn.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"Light mode":"Dark mode";}
+  function label(){var dark=document.documentElement.getAttribute("data-theme")==="dark";btn.innerHTML=dark?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>':'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>';btn.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");btn.title=dark?"Light mode":"Dark mode";}
   label();
   btn.addEventListener("click",function(){
     var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
